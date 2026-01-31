@@ -1,0 +1,30 @@
+---
+description: Enforce quality and prevent hallucinating API shapes; simple architecture and PR checklist
+alwaysApply: true
+---
+
+# Quality + API Shapes + Architecture
+
+## API and types
+
+- **Do not invent API endpoints or response fields.** If unsure, open the API docs or inspect live responses with `curl` before coding.
+- Prefer simple architecture: **Next.js app + `/api/*` routes + Supabase DB + cron sync.** Avoid adding microservices.
+
+## Every PR-sized change must include
+
+- Updated types/interfaces
+- Error handling
+- Env var documentation in `.env.example`
+- A test script or a manual verification checklist in PR notes
+
+## Code style
+
+- Keep code boring and readable. No clever abstractions until MVP works.
+
+## Network calls
+
+- All network calls must have **timeouts** and **retries (bounded)**. Never infinite retries.
+
+## Sync jobs
+
+- Log everything in sync jobs (structured logs). Fail loudly.

@@ -1,0 +1,29 @@
+---
+description: Frontend UI — Supabase-first data, loading/empty states, pagination, server components
+globs: ["app/**", "!app/api/**"]
+alwaysApply: false
+---
+
+# FRONTEND
+
+Apply when editing or creating UI under `app/**` (pages, layouts, components). Excludes `app/api/**`.
+
+## Data source
+
+- **Supabase first.** UI must render from Supabase queries first; fall back to live Quaiscan only when data is missing.
+- Prefer server-side Supabase reads; use Quaiscan only as fallback or for real-time gaps.
+
+## Loading and empty states
+
+- **Always show loading + empty states.** No blank screens. Every data-dependent view must have:
+  - A loading state (skeleton, spinner, or inline loading indicator).
+  - An empty state when the list/result set is empty (message or CTA, not a blank area).
+
+## Tables and charts
+
+- **Tables** must support pagination (cursor or offset). Do not render unbounded lists in tables.
+- **Charts** must be computed via Supabase aggregation endpoints (or existing API that uses Supabase). No ad-hoc client-side aggregation over large datasets for chart data.
+
+## Data fetching
+
+- Use **server components** for data fetching unless the feature must be client-side (e.g. real-time updates, user interaction before fetch). Prefer `async` server components that fetch from Supabase (or API routes that use Supabase) and pass data to client components only when needed.

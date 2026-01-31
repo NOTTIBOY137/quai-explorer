@@ -1,0 +1,31 @@
+---
+description: Backend conventions for API routes and server lib — Quaiscan client, Supabase writes, idempotency, indexing, rate limits
+globs: ["app/api/**", "lib/server/**"]
+alwaysApply: false
+---
+
+# BACKEND
+
+Apply when editing or creating code under `app/api/**` or `lib/server/**`.
+
+## Quaiscan
+
+- **Single client only.** All Quaiscan calls go through `lib/quaiscan/*` (one wrapper). No direct `fetch` to Quaiscan scattered across the codebase.
+- Import and use the Quaiscan client from `lib/quaiscan`; do not add new ad-hoc fetch calls in API routes or server lib.
+
+## Supabase data
+
+- **Normalize before insert.** Store a canonical representation in typed columns. Also keep the raw payload in a `raw` (or similar) jsonb column for debugging/audit.
+- Prefer explicit columns for fields the UI or API queries; use jsonb for raw only.
+
+## DB writes
+
+- **Idempotent only.** All DB writes must be idempotent: use upserts with unique constraints (e.g. unique on `(chain_id, address)` or external id), not blind inserts that can duplicate on retry.
+
+## Indexing
+
+- **Minimal.** Only add indexes that back actual UI/API queries. No speculative or “might need later” indexes.
+
+## Rate limits
+
+- **Aware of limits.** Throttle requests and batch where possible. When calling Quaiscan or other external APIs, respect rate limits and use the shared client’s batching/throttling rather than per-route logic.
